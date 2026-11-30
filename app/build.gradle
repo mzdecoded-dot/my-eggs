@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'pk.eggledger.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId "pk.eggledger.app"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        // Fixed key: every new build can update the installed app without deleting its records.
+        fixed {
+            storeFile file("eggledger.keystore")
+            storePassword "eggledger123"
+            keyAlias "eggledger"
+            keyPassword "eggledger123"
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+        release { minifyEnabled false; signingConfig signingConfigs.fixed }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
